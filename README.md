@@ -9,16 +9,16 @@ Current release: **1.0.7**
 Repository: <https://github.com/linspectacles/linux-resmon>
 
 <p align="center">
-  <a href="https://github.com/brunonlinespace/brunonlinespace/blob/main/linspectacles/linux-resmon.png">
+  <a href="https://github.com/linspectacles/linspectacles/blob/main/screenshots/applets/linux-resmon.png">
     <img
-      src="https://raw.githubusercontent.com/brunonlinespace/brunonlinespace/main/linspectacles/linux-resmon.png"
+      src="https://raw.githubusercontent.com/linspectacles/linspectacles/main/screenshots/applets/linux-resmon.png"
       alt="Resource Monitor screenshot"
       width="900"
     >
   </a>
 </p>
 
-## What Resource Monitor is
+## Overview
 
 Resource Monitor answers a focused question: **what resources are active right now, which processes/services/sockets are involved, and what does Linux report between refresh samples?**
 
@@ -47,13 +47,13 @@ The applet reports information available from its documented Linux sources. Data
 - `/sys/class/block/<device>/stat` where current in-flight I/O is exposed.
 - Optional helper data from `/proc/net/{tcp,tcp6,udp,udp6}` and fixed per-process procfs operations.
 
-The applet uses those sources according to the acquisition paths implemented in this release. Optional tools or privileged helpers only affect the views/actions that explicitly use them; they are not treated as silent substitutes for unrelated sources.
+Optional privileged helper queries are limited to their documented procfs operations and do not replace unrelated resource acquisition paths.
 
 ## Interface
 
 Resource Monitor follows the LinSpectacles inventory + **Metadata Details** pattern where applicable: an acquired inventory remains separate from the details for the selected record, and search/filter controls operate on the data the applet has actually collected.
 
-The applet's **Options** surface provides the presentation/source/about controls implemented by this release, together with export controls where present in the source. Applet-specific actions remain explicit rather than being folded into background collection.
+**Options** provides **Appearance**, **Helper**, **Sources**, and **About**.
 
 ## Read-only and scope boundaries
 
@@ -66,6 +66,8 @@ Rate values are interval measurements derived from successive counters. Privileg
 | Options | `Ctrl+/` |
 | Toggle Overview Quadrants / Strips while unlocked | `Ctrl+L` |
 | Toggle Lock Layout | `Ctrl+Shift+L` |
+| Next main tab | `Ctrl+Tab` |
+| Previous main tab | `Ctrl+Shift+Tab` |
 
 ## Running from source
 
@@ -77,16 +79,14 @@ The supplied source is directly runnable on Linux. The Python-side requirements 
 
 Create a local virtual environment if you do not already have the required Python packages in the environment you want to use:
 
+From the parent directory of the extracted source folder, named `linspectacles_linux_resmon`:
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install PyQt6 psutil
 python3 linspectacles_linux_resmon/standalone.py
 ```
-
-Linux commands, procfs/sysfs interfaces, system services, or optional helpers mentioned in **Data sources and acquisition** are applet-specific runtime inputs. Data that is unavailable, restricted, or not reported by those sources remains explicitly unavailable rather than being inferred.
-
-No RPM installation instructions are included in this README.
 
 ## LinSpectacles Hub
 
@@ -104,32 +104,35 @@ The applet source is contained in:
 
 ```text
 linspectacles_linux_resmon/
-├── README.md
-├── LICENSE
 ├── __init__.py
 ├── applet.json
+├── LICENSE
+├── README.md
 ├── standalone.py
 ├── standalone_tui.py
 └── linux_resmon/
+    ├── __init__.py
+    ├── _support.py
+    ├── _tui_support.py
     ├── applet.py
-    ├── tui_applet.py
-    ├── privilege.py
-    ├── privileged/
-    ├── icon.png
-    ├── README.md
     ├── CHANGELOG.md
-    └── ... applet-specific modules where present
+    ├── icon.png
+    ├── privilege.py
+    ├── PRIVILEGED.md
+    ├── README.md
+    ├── tui_applet.py
+    └── privileged/
+        ├── install-helper.sh
+        └── linspectacles-linux-resmon-helper
 ```
 
 `applet.json` defines the applet's LinSpectacles identity and integration metadata. `standalone.py` provides direct standalone launching, while the applet entrypoint allows the same inspector to run inside LinSpectacles Hub.
 
 ## Configuration
 
-Presentation and inspection preferences are persisted only through the settings mechanisms already implemented by the applet. Persisted UI state does not grant the applet permission to modify the inspected Linux subsystem.
+Resource Monitor retains the overview layout, item order and content, layout lock, splitter sizes and main-tab order. Table presentation settings are saved separately.
 
-## Scope
-
-Resource Monitor is intentionally specialist. Related Linux information that belongs to another LinSpectacles subsystem remains outside this applet rather than being inferred or duplicated here.
+Persisted UI state does not grant the applet permission to modify the inspected Linux subsystem.
 
 ## License
 
@@ -139,6 +142,7 @@ GNU General Public License v3.0 or later. See [`LICENSE`](LICENSE).
 
 - LinSpectacles organisation: <https://github.com/linspectacles/>
 - LinSpectacles Hub: <https://github.com/linspectacles/linspectacles-hub>
+- LinSpectacles Fedora COPR: <https://copr.fedorainfracloud.org/coprs/brunonlinespace/linspectacles/>
 - Repository: <https://github.com/linspectacles/linux-resmon>
 - Issues: <https://github.com/linspectacles/linux-resmon/issues>
 
