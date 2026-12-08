@@ -51,7 +51,11 @@ Optional privileged helper queries are limited to their documented procfs operat
 
 ## Interface
 
-Resource Monitor follows the LinSpectacles inventory + **Metadata Details** pattern where applicable: an acquired inventory remains separate from the details for the selected record, and search/filter controls operate on the data the applet has actually collected.
+Resource Monitor uses five main tabs: **Overview, CPU, Memory, Disk and Network**. A contextual **View** dropdown switches between the available views within each resource tab.
+
+The Overview presents four configurable resource cards in **Quadrants** or **Stripes** arrangements. The main tabs and Overview cards can be repositioned while **Lock Layout** is disabled.
+
+CPU and memory process views provide contextual inspection tables for the selected process. Individual tables provide filtering where applicable, and splitters allow the inspection areas to be resized.
 
 **Options** provides **Appearance**, **Helper**, **Sources**, and **About**.
 
@@ -64,7 +68,7 @@ Rate values are interval measurements derived from successive counters. Privileg
 | Command | Shortcut |
 | --- | --- |
 | Options | `Ctrl+/` |
-| Toggle Overview Quadrants / Strips while unlocked | `Ctrl+L` |
+| Toggle Overview Quadrants / Stripes while unlocked | `Ctrl+L` |
 | Toggle Lock Layout | `Ctrl+Shift+L` |
 | Next main tab | `Ctrl+Tab` |
 | Previous main tab | `Ctrl+Shift+Tab` |
